@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digital Countdown to 17 February</title>
+<style>
+  body {
+    font-family: "Orbitron", sans-serif;
+    background: radial-gradient(circle at top, #141e30, #243b55);
+    color: #0ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+  }
+
+  h1 {
+    color: #fff;
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+  }
+
+  .timer {
+    display: flex;
+    gap: 20px;
+    font-size: 3rem;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 20px 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,255,255,0.3), inset 0 0 10px rgba(0,255,255,0.2);
+  }
+
+  .unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+  }
+
+  .label {
+    font-size: 0.8rem;
+    color: #7fffd4;
+    margin-top: 5px;
+    text-shadow: none;
+  }
+</style>
+</head>
+<body>
+  <h1>Countdown to 17 February 🎯</h1>
+  <div class="timer">
+    <div class="unit">
+      <div id="days">00</div>
+      <div class="label">DAYS</div>
+    </div>
+    <div class="unit">
+      <div id="hours">00</div>
+      <div class="label">HRS</div>
+    </div>
+    <div class="unit">
+      <div id="minutes">00</div>
+      <div class="label">MIN</div>
+    </div>
+    <div class="unit">
+      <div id="seconds">00</div>
+      <div class="label">SEC</div>
+    </div>
+  </div>
+
+<script>
+function updateCountdown() {
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  let target = new Date(currentYear, 1, 17, 0, 0, 0); // 17 Feb
+  if (now > target) target = new Date(currentYear + 1, 1, 17, 0, 0, 0);
+
+  const diff = target - now;
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+  // Format with leading zeros
+  document.getElementById("days").textContent = days.toString().padStart(2, "0");
+  document.getElementById("hours").textContent = hours.toString().padStart(2, "0");
+  document.getElementById("minutes").textContent = minutes.toString().padStart(2, "0");
+  document.getElementById("seconds").textContent = seconds.toString().padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
